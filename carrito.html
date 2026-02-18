@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferriya — Carrito</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <img src="./assets/logo-ferriya-mark.svg" alt="Ferriya" />
+      <div class="t"><strong>Ferriya</strong><span>Carrito</span></div>
+    </a>
+    <nav class="links">
+      <a href="./tiendas.html">Seguir comprando</a>
+      <a href="./panel-barraca.html" class="btn btn--ghost">Soy barraca</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <div class="pageTitle">
+    <div>
+      <h1>Tu carrito</h1>
+      <div class="hint">Revisá cantidades y confirmá envío.</div>
+    </div>
+  </div>
+
+  <section class="cart">
+    <div class="box">
+      <div class="lineItem">
+        <div>
+          <div class="name">Cemento Portland 25kg</div>
+          <div class="sub">Barraca Central • Cantidad: 2</div>
+        </div>
+        <div class="total">$ 580</div>
+      </div>
+
+      <div class="lineItem">
+        <div>
+          <div class="name">Rodillo profesional</div>
+          <div class="sub">Pinturería Sur • Cantidad: 1</div>
+        </div>
+        <div class="total">$ 240</div>
+      </div>
+
+      <div class="lineItem">
+        <div>
+          <div class="name">Cable 2.5mm (10m)</div>
+          <div class="sub">Ferretería Norte • Cantidad: 1</div>
+        </div>
+        <div class="total">$ 320</div>
+      </div>
+    </div>
+
+    <aside class="box">
+      <div class="sum">
+        <div class="r"><span>Subtotal</span><strong>$ 1.140</strong></div>
+        <div class="r"><span>Envío</span><strong>$ 210</strong></div>
+        <div class="r"><span>Total</span><strong>$ 1.350</strong></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <a class="btn btn--primary" href="#">Confirmar pedido</a>
+      <a class="btn btn--ghost" href="./tiendas.html" style="margin-top:10px">Agregar más productos</a>
+      <p class="sub" style="margin-top:12px">Tip: acá podés sumar dirección, horario y método de pago.</p>
+    </aside>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.tile,.card,.item,.box,.stat,.buy,.gallery,.top').forEach(el=>{
+    el.addEventListener('mousemove', e=>{
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    });
+  });
+</script>
+<script src="./scripts/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferriya — Panel Barraca</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./index.html">
+      <img src="./assets/logo-ferriya-mark.svg" alt="Ferriya" />
+      <div class="t"><strong>Ferriya</strong><span>Panel Barraca</span></div>
+    </a>
+    <nav class="links">
+      <a href="./tiendas.html">Vista usuario</a>
+      <a class="btn btn--primary" href="#">Publicar producto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <div class="pageTitle">
+    <div>
+      <h1>Panel — Barraca Central</h1>
+      <div class="hint">Pedidos, stock y performance (demo visual).</div>
+    </div>
+  </div>
+
+  <section class="admin">
+    <div class="top">
+      <div>
+        <div class="badge">🟢 Tienda activa</div>
+        <div style="margin-top:10px;color:rgba(233,238,247,.68);font-size:13px">
+          Última actualización: hace 12 min • Entrega: 35–70 min
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn--ghost" href="#">Ver pedidos</a>
+        <a class="btn btn--ghost" href="#">Editar catálogo</a>
+        <a class="btn btn--primary" href="#">Configurar envíos</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">Pedidos hoy</div>
+        <div class="v">18</div>
+      </div>
+      <div class="stat">
+        <div class="k">Facturación (hoy)</div>
+        <div class="v">$ 24.300</div>
+      </div>
+      <div class="stat">
+        <div class="k">Stock crítico</div>
+        <div class="v">7</div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.tile,.card,.item,.box,.stat,.buy,.gallery,.top').forEach(el=>{
+    el.addEventListener('mousemove', e=>{
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+    });
+  });
+</script>
+<script src="./scripts/app.js"></script>
+
+</body>
+</html>
